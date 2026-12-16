@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oda Nobunaga | The Demon King of the Sixth Heaven</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="poster" id="poster">
+
+    <!-- Latar gelap + teks deskripsi samar -->
+    <div class="poster__bg" aria-hidden="true"></div>
+    <p class="bg-text" aria-hidden="true">
+      Oda Nobunaga in Fate/type Redline is a formidable Servant steeped in war.
+      Based on the historical warlord, she is determined to achieve her vision of
+      a world remade by fire.
+    </p>
+
+    <!-- Teks gaya kamera VCR: kiri atas & kanan atas -->
+    <div class="osd osd--tl">
+      <p>CAMERA1</p>
+      <p>PLAY <span class="osd__play">&#9654;</span></p>
+      <p id="timer">00:02:20</p>
+    </div>
+    <div class="osd osd--tr">
+      <p>VCR TAPE</p>
+      <p>IPHONE</p>
+    </div>
+
+    <!-- Dua panel potongan gambar di kiri -->
+    <figure class="panel panel--1" data-placeholder="images/panel-1.png">
+      <img src="images/panel-1.png" alt="Potongan wajah karakter 1">
+    </figure>
+    <figure class="panel panel--2" data-placeholder="images/panel-2.png">
+      <img src="images/panel-2.png" alt="Potongan wajah karakter 2">
+    </figure>
+
+    <!-- Gambar karakter utama -->
+    <figure class="character" data-placeholder="Taruh gambar karakter di images/nobunaga.png">
+      <img src="images/nobunaga.png" alt="Oda Nobunaga">
+    </figure>
+
+    <!-- Judul -->
+    <h1 class="title">
+      <span class="title__line"><span class="fill">THE DEMON KING</span></span>
+      <span class="title__line"><span class="outline">OF</span> <span class="fill">THE SIXTH</span></span>
+      <span class="title__line"><span class="outline">HEAVEN</span></span>
+    </h1>
+
+    <!-- Profil karakter (kiri bawah) -->
+    <section class="profile">
+      <h2 class="profile__name">ODA NOBUNAGA</h2>
+      <ul class="profile__list">
+        <li>Clases:Berseker</li>
+        <li>Master:Kanata Akagi</li>
+        <li>Noble phantasm:sensen sekai</li>
+        <li>Location:Japan 1940, tokyo</li>
+      </ul>
+    </section>
+
+    <!-- Cap waktu VCR -->
+    <p class="osd osd--bl">11:20<br>14.09.1997 SAT</p>
+
+    <!-- Kredit -->
+    <p class="credit">By: Nama Kamu</p>
+
+    <!-- Efek: garis scan + noise, dan lapisan glitch dari JS -->
+    <div class="fx" aria-hidden="true"></div>
+    <div class="glitch-layer" id="glitchLayer" aria-hidden="true"></div>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
