@@ -23,9 +23,9 @@ if (canvas) {
 
   const stats = [
     { label: "HTML", value: 0.85 },
-    { label: "CSS", value: 0.75 },
+    { label: "CSS", value: 0.70 },
     { label: "JS", value: 0.6 },
-    { label: "GIT", value: 0.65 },
+    { label: "C++", value: 0.90 },
     { label: "UI", value: 0.7 },
     { label: "LOGIC", value: 0.8 },
   ];
