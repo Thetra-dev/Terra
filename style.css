@@ -1,238 +1,325 @@
-/* ==========================================================
-   Poster Oda Nobunaga (gaya rekaman VCR + glitch)
-   Semua ukuran memakai satuan cqw (persen lebar poster),
-   jadi seluruh layout ikut mengecil/membesar bersama poster.
-   Daftar isi: 1 Variabel | 2 Dasar | 3 Latar & efek | 4 Teks VCR
-               5 Gambar | 6 Judul | 7 Profil & kredit | 8 Animasi
-   ========================================================== */
-
-/* 1. Variabel */
+/* =========================================
+   VARIABEL WARNA DARK VHS / REDLINE
+   ========================================= */
 :root {
-  --black: #08080a;
-  --paper: #d6d6da;
-  --red: #b3141f;
-  --red-deep: #5a0a10;
-  --glow-red: rgba(255, 30, 60, 0.6);
-  --glow-cyan: rgba(0, 220, 255, 0.45);
-
-  --font-osd: "VT323", "Courier New", monospace;
-  --font-title: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
-  --font-type: "Special Elite", "Courier New", monospace;
+  --bg-base: #09090b;
+  --bg-card: #121215;
+  --ink-light: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --accent-red: #b91c1c;
+  --accent-bright: #ef4444;
+  --border-color: #27272a;
+  --border-highlight: #52525b;
 }
 
-/* 2. Dasar */
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #000;
-  color: var(--paper);
+  padding: 0;
 }
 
-p, h1, h2, figure, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
-img { display: block; max-width: 100%; }
-
-/* Poster: rasio 4:5, muat di layar tinggi maupun lebar */
-.poster {
+/* Latar gelap dengan efek garis scanline CRT ala kaset VHS */
+body {
   position: relative;
-  overflow: hidden;
-  container-type: inline-size;
-  width: min(100%, 760px, calc(100vh * 0.8));
-  aspect-ratio: 4 / 5;
-  background: var(--black);
-  isolation: isolate;
+  font-family: "Consolas", "Courier New", monospace;
+  color: var(--ink-light);
+  background-color: var(--bg-base);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 50% 20%, rgba(185, 28, 28, 0.14), transparent 60%);
+  line-height: 1.6;
+  padding: 32px 16px;
 }
 
-/* Semua elemen dasar diposisikan absolut di dalam poster */
-.poster > * { position: absolute; }
-
-/* 3. Latar & efek */
-.poster__bg {
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse at 75% 85%, var(--red-deep), transparent 60%),
-    linear-gradient(180deg, #121214 0%, #0a0a0c 60%, #1a0508 100%);
+.page-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.bg-text {
-  z-index: 1;
-  left: 14%;
-  top: 16%;
-  width: 72%;
-  text-align: center;
-  font-family: var(--font-type);
-  font-size: 2.6cqw;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.1);
-}
-
-.fx {
-  inset: 0;
-  z-index: 8;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  background-blend-mode: normal, normal, overlay;
-  opacity: 0.55;
-}
-
-.glitch-layer {
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-}
-.glitch-bar {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  mix-blend-mode: screen;
-}
-
-/* 4. Teks gaya VCR */
-.osd {
-  z-index: 7;
-  font-family: var(--font-osd);
-  font-size: 5.6cqw;
-  line-height: 0.95;
-  letter-spacing: 0.06em;
-  color: var(--paper);
-  text-shadow: 0.25cqw 0 var(--glow-red), -0.25cqw 0 var(--glow-cyan);
-}
-.osd--tl { left: 4.5%; top: 3.5%; }
-.osd--tr { right: 4%; top: 3.5%; text-align: right; color: #c5d0ee; opacity: 0.85; }
-.osd--bl { left: 4.5%; bottom: 3.5%; font-size: 6cqw; }
-
-.osd__play { display: inline-block; }
-
-/* 5. Gambar */
+/* Panel kotak gelap dengan garis tepi tajam & bayangan merah samar */
 .panel {
-  z-index: 2;
-  overflow: hidden;
-  background: #111;
-}
-.panel img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.35);
-}
-.panel--1 { left: 5%;  top: 35%; width: 27%; height: 11%; }
-.panel--2 { left: 12%; top: 48.5%; width: 22%; height: 14.5%; }
-
-.character {
-  z-index: 3;
-  left: 12%;
-  top: 22%;
-  width: 88%;
-  bottom: 0;
-}
-.character img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  position: relative;
+  background: rgba(18, 18, 21, 0.92);
+  border: 1px solid var(--border-highlight);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.8), inset 0 0 18px rgba(185, 28, 28, 0.06);
+  padding: 24px;
 }
 
-/* Kotak placeholder jika file gambar belum ada (kelas dari JS) */
-.is-empty {
+/* Aksen balok merah darah di sisi kiri */
+.accent-bar-red {
+  position: absolute;
+  top: 20px;
+  left: -5px;
+  width: 8px;
+  height: 54px;
+  background: var(--accent-red);
+  box-shadow: 0 0 12px var(--accent-red);
+}
+
+/* Label kotak ala timestamp/data VCR */
+.badge-dark {
+  display: inline-block;
+  background: var(--accent-red);
+  color: var(--ink-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  text-transform: uppercase;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.line-deco {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--border-highlight) 0px,
+    var(--border-highlight) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+/* =========================================
+   BAGIAN 1: PROFIL & TENTANG DIRI
+   ========================================= */
+.hero-top {
   display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 1cqw;
-  border: 0.3cqw dashed rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.5);
-  font-family: var(--font-type);
-  font-size: 2.2cqw;
-}
-.is-empty img { display: none; }
-.is-empty::after { content: attr(data-placeholder); }
-
-/* 6. Judul */
-.title {
-  z-index: 5;
-  left: 47%;
-  top: 22.5%;
-  width: 50%;
-  text-align: center;
-  font-family: var(--font-title);
-  font-weight: 400;
-  font-size: 8.6cqw;
-  line-height: 1.02;
-}
-.title__line { display: block; white-space: nowrap; }
-
-.title .fill {
-  color: #cfcfd3;
-  text-shadow: 0.2cqw 0 var(--glow-red), -0.2cqw 0 var(--glow-cyan);
-}
-.title .outline {
-  color: transparent;
-  -webkit-text-stroke: 0.14cqw #ececef;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 28px;
 }
 
-/* 7. Profil & kredit */
-.profile {
-  z-index: 5;
-  left: 4.5%;
-  top: 72.5%;
-}
-.profile__name {
-  font-family: var(--font-title);
-  font-weight: 400;
-  font-size: 5.6cqw;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: #fff;
-}
-.profile__list {
-  margin-top: 0.8cqw;
-  font-family: var(--font-type);
-  font-size: 2.3cqw;
-  line-height: 1.22;
-  color: var(--paper);
+.profile-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.credit {
-  z-index: 7;
-  right: 2%;
-  bottom: 2%;
-  padding: 0.7cqw 1.8cqw;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12);
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
-  font-size: 1.7cqw;
-  color: rgba(255, 255, 255, 0.75);
+.profile-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border-highlight);
+  filter: contrast(1.08) saturate(0.95);
+  background: #18181b;
 }
 
-/* 8. Animasi (dimatikan oleh prefers-reduced-motion) */
-@keyframes blink {
-  0%, 60% { opacity: 1; }
-  61%, 100% { opacity: 0; }
-}
-@keyframes glitch-shift {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-0.9cqw, 0.2cqw); }
-  50%  { transform: translate(0.9cqw, -0.2cqw); }
-  75%  { transform: translate(-0.4cqw, 0); }
-  100% { transform: translate(0, 0); }
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
 }
 
-.osd__play { animation: blink 1.4s steps(1) infinite; }
-
-.poster.is-glitching .title,
-.poster.is-glitching .character img {
-  animation: glitch-shift 0.28s steps(4) 1;
+/* Judul besar bergaya poster & sedikit efek glitch RGB */
+.main-title {
+  font-family: "Impact", "Arial Narrow", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-light);
+  text-shadow: -2px 0 rgba(239, 68, 68, 0.7), 2px 0 rgba(161, 161, 170, 0.35);
+  margin: 4px 0 8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .osd__play { animation: none; }
-  .poster.is-glitching .title,
-  .poster.is-glitching .character img { animation: none; }
+.tag-strip {
+  display: inline-block;
+  background: transparent;
+  color: var(--accent-bright);
+  border: 1px solid var(--accent-red);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  padding: 3px 12px;
+  margin-bottom: 12px;
+}
+
+.about-text {
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+}
+
+/* Aksen garis statis VHS */
+.hazard-stripes {
+  margin-top: 14px;
+  height: 6px;
+  width: 220px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--accent-red),
+    var(--accent-red) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Grid 12 Kotak Projek (6 kolom x 2 baris) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.project-card {
+  background: #18181b;
+  color: var(--ink-light);
+  border: 1px solid var(--border-highlight);
+  padding: 18px 8px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.project-card:hover,
+.project-card.active {
+  background: var(--accent-red);
+  color: #ffffff;
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 12px rgba(185, 28, 28, 0.6);
+  transform: translateY(-2px);
+}
+
+.project-preview {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  border-left: 3px solid var(--accent-red);
+  padding-left: 10px;
+}
+
+/* =========================================
+   BAGIAN 2: KOTAK KIRI & 2 KOTAK KANAN
+   ========================================= */
+.middle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.radar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel-info {
+  flex: 1;
+}
+
+.clean-list {
+  margin-top: 12px;
+  padding-left: 18px;
+  color: var(--ink-muted);
+}
+
+.clean-list strong {
+  color: var(--ink-light);
+}
+
+/* =========================================
+   BAGIAN 3: KOTAK BAWAH & FORM
+   ========================================= */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-highlight);
+  background: #09090b;
+  color: var(--ink-light);
+  font-family: inherit;
+  font-size: 0.93rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #71717a;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-bright);
+}
+
+.btn-primary {
+  align-self: flex-start;
+  background: var(--accent-red);
+  color: #ffffff;
+  border: 1px solid var(--accent-bright);
+  padding: 10px 24px;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #dc2626;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.form-status {
+  font-size: 0.9rem;
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIF UNTUK LAYAR HP / TABLET
+   ========================================= */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .middle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-top,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

@@ -2,81 +2,123 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oda Nobunaga | The Demon King of the Sixth Heaven</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Teguh Satya Nugraha</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <main class="page-wrapper">
 
-  <main class="poster" id="poster">
+    <!-- =========================================
+         BAGIAN 1: FOTO PROFIL, TENTANG DIRI & PROJEK
+         ========================================= -->
+    <section class="panel panel-hero">
+      <div class="accent-bar-red"></div>
 
-    <!-- Latar gelap + teks deskripsi samar -->
-    <div class="poster__bg" aria-hidden="true"></div>
-    <p class="bg-text" aria-hidden="true">
-      Oda Nobunaga in Fate/type Redline is a formidable Servant steeped in war.
-      Based on the historical warlord, she is determined to achieve her vision of
-      a world remade by fire.
-    </p>
+      <!-- Baris Atas: Foto Profil (Kiri) & Tentang Diri (Kanan) -->
+      <div class="hero-top">
+        <div class="profile-box">
+          <img src="foto-profil.jpeg" alt="Foto Profil" class="profile-img">
+          <span class="badge-dark">CAMERA 01 // REC</span>
+        </div>
 
-    <!-- Teks gaya kamera VCR: kiri atas & kanan atas -->
-    <div class="osd osd--tl">
-      <p>CAMERA1</p>
-      <p>PLAY <span class="osd__play">&#9654;</span></p>
-      <p id="timer">00:02:20</p>
-    </div>
-    <div class="osd osd--tr">
-      <p>VCR TAPE</p>
-      <p>IPHONE</p>
-    </div>
+        <div class="about-box">
+          <p class="eyebrow">VCR TAPE // WEB DEVELOPMENT</p>
+          <h1 class="main-title">TEGUH SATYA NUGRAHA</h1>
+          <div class="tag-strip">CLASS: MAHASISWA • CODING • WEB DEV</div>
+          <p class="about-text">
+            Mahasiswa iseng dan introvert yang sedang belajar coding dan web development.
+            Ini adalah arsip eksperimen untuk menaruh proyek, catatan belajar, dan karya kecilku.
+          </p>
+          <div class="hazard-stripes" aria-hidden="true"></div>
+        </div>
+      </div>
 
-    <!-- Dua panel potongan gambar di kiri -->
-    <figure class="panel panel--1" data-placeholder="images/panel-1.png">
-      <img src="images/panel-1.png" alt="Potongan wajah karakter 1">
-    </figure>
-    <figure class="panel panel--2" data-placeholder="images/panel-2.png">
-      <img src="images/panel-2.png" alt="Potongan wajah karakter 2">
-    </figure>
+      <!-- Baris Bawah: Grid 12 Kotak Projek (6 kolom x 2 baris) -->
+      <div class="project-section">
+        <div class="section-header">
+          <span class="badge-dark">ARSIP PROJEK</span>
+          <span class="line-deco"></span>
+        </div>
 
-    <!-- Gambar karakter utama -->
-    <figure class="character" data-placeholder="Taruh gambar karakter di images/nobunaga.png">
-      <img src="images/nobunaga.png" alt="Oda Nobunaga">
-    </figure>
+        <div class="project-grid" id="projectGrid">
+          <button class="project-card" data-title="Projek 01" data-desc="Deskripsi singkat projek pertama.">PROJEK 01</button>
+          <button class="project-card" data-title="Projek 02" data-desc="Deskripsi singkat projek kedua.">PROJEK 02</button>
+          <button class="project-card" data-title="Projek 03" data-desc="Deskripsi singkat projek ketiga.">PROJEK 03</button>
+          <button class="project-card" data-title="Projek 04" data-desc="Deskripsi singkat projek keempat.">PROJEK 04</button>
+          <button class="project-card" data-title="Projek 05" data-desc="Deskripsi singkat projek kelima.">PROJEK 05</button>
+          <button class="project-card" data-title="Projek 06" data-desc="Deskripsi singkat projek keenam.">PROJEK 06</button>
+          <button class="project-card" data-title="Projek 07" data-desc="Deskripsi singkat projek ketujuh.">PROJEK 07</button>
+          <button class="project-card" data-title="Projek 08" data-desc="Deskripsi singkat projek kedelapan.">PROJEK 08</button>
+          <button class="project-card" data-title="Projek 09" data-desc="Deskripsi singkat projek kesembilan.">PROJEK 09</button>
+          <button class="project-card" data-title="Projek 10" data-desc="Deskripsi singkat projek kesepuluh.">PROJEK 10</button>
+          <button class="project-card" data-title="Projek 11" data-desc="Deskripsi singkat projek kesebelas.">PROJEK 11</button>
+          <button class="project-card" data-title="Projek 12" data-desc="Deskripsi singkat projek keduabelas.">PROJEK 12</button>
+        </div>
 
-    <!-- Judul -->
-    <h1 class="title">
-      <span class="title__line"><span class="fill">THE DEMON KING</span></span>
-      <span class="title__line"><span class="outline">OF</span> <span class="fill">THE SIXTH</span></span>
-      <span class="title__line"><span class="outline">HEAVEN</span></span>
-    </h1>
-
-    <!-- Profil karakter (kiri bawah) -->
-    <section class="profile">
-      <h2 class="profile__name">ODA NOBUNAGA</h2>
-      <ul class="profile__list">
-        <li>Clases:Berseker</li>
-        <li>Master:Kanata Akagi</li>
-        <li>Noble phantasm:sensen sekai</li>
-        <li>Location:Japan 1940, tokyo</li>
-      </ul>
+        <p class="project-preview" id="projectPreview">
+          > Klik salah satu kotak projek di atas untuk melihat detailnya.
+        </p>
+      </div>
     </section>
 
-    <!-- Cap waktu VCR -->
-    <p class="osd osd--bl">11:20<br>14.09.1997 SAT</p>
+    <!-- =========================================
+         BAGIAN 2: KOTAK BESAR KIRI + 2 KOTAK KANAN
+         ========================================= -->
+    <section class="middle-grid">
+      <!-- Kotak Kiri: Radar Statistik -->
+      <div class="panel panel-stats">
+        <div class="section-header">
+          <span class="badge-dark">STATISTIK SKILL</span>
+          <span class="line-deco"></span>
+        </div>
+        <div class="radar-wrapper">
+          <canvas id="skillRadar" width="320" height="280"></canvas>
+        </div>
+      </div>
 
-    <!-- Kredit -->
-    <p class="credit">By: Nama Kamu</p>
+      <!-- Kolom Kanan: 2 Kotak Bertumpuk -->
+      <div class="right-stack">
+        <div class="panel panel-info">
+          <span class="badge-dark">TECH STACK</span>
+          <ul class="clean-list">
+            <li><strong>HTML5</strong> — Struktur halaman web</li>
+            <li><strong>CSS3</strong> — Layout Grid, Flexbox, & Efek VHS</li>
+            <li><strong>JavaScript</strong> — Interaktivitas & Radar Chart</li>
+          </ul>
+        </div>
 
-    <!-- Efek: garis scan + noise, dan lapisan glitch dari JS -->
-    <div class="fx" aria-hidden="true"></div>
-    <div class="glitch-layer" id="glitchLayer" aria-hidden="true"></div>
+        <div class="panel panel-info">
+          <span class="badge-dark">CATATAN LOG</span>
+          <p class="about-text">
+            Fokus saat ini: merapikan layout responsif, memahami GitHub workflow,
+            dan membuat antarmuka web yang unik.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         BAGIAN 3: KOTAK BESAR BAWAH (KONTAK)
+         ========================================= -->
+    <section class="panel panel-bottom" id="kontak">
+      <div class="section-header">
+        <span class="badge-dark">TRANSMISI PESAN</span>
+        <span class="line-deco"></span>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" id="senderName" placeholder="Nama kamu" required>
+          <input type="email" id="senderEmail" placeholder="Email kamu" required>
+        </div>
+        <textarea id="senderMessage" rows="4" placeholder="Tulis pesan di sini..." required></textarea>
+        <button type="submit" class="btn-primary">KIRIM PESAN</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </section>
 
   </main>
-
-  <script src="js/script.js"></script>
 </body>
 </html>
