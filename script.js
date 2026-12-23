@@ -89,7 +89,7 @@ if (canvas) {
 }
 
 // 3. Kirim pesan & tampilkan daftar komentar dari endpoint eksternal
-const COMMENTS_ENDPOINT = "URL_ENDPOINT_KAMU"; // Ganti dengan URL endpoint kamu
+const COMMENTS_ENDPOINT = "https://terra.deni26.my.id/api/comments";
 
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
