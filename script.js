@@ -88,15 +88,120 @@ if (canvas) {
   ctx.stroke();
 }
 
-// 3. Simulasi kirim pesan pada form kontak
+// 3. Kirim pesan & tampilkan daftar komentar dari endpoint eksternal
+const COMMENTS_ENDPOINT = "URL_ENDPOINT_KAMU"; // Ganti dengan URL endpoint kamu
+
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
+const commentList = document.getElementById("commentList");
+const commentCount = document.getElementById("commentCount");
 
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = document.getElementById("senderName").value.trim();
-    formStatus.textContent = `> REC // Terima kasih, ${name}. Pesan tercatat (simulasi).`;
-    contactForm.reset();
+function renderComments(comments) {
+  if (!commentList) return;
+  commentList.innerHTML = "";
+
+  if (commentCount) {
+    commentCount.textContent = `${comments.length} PESAN`;
+  }
+
+  if (!comments.length) {
+    const empty = document.createElement("p");
+    empty.className = "comment-empty";
+    empty.textContent = "> Belum ada komentar. Jadi yang pertama menulis!";
+    commentList.appendChild(empty);
+    return;
+  }
+
+  comments.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "comment-item";
+
+    const meta = document.createElement("div");
+    meta.className = "comment-meta";
+
+    const author = document.createElement("span");
+    author.className = "comment-author";
+    author.textContent = item.name || "Anonim";
+
+    const time = document.createElement("span");
+    time.className = "comment-time";
+    time.textContent = item.createdAt
+      ? new Date(item.createdAt).toLocaleString("id-ID")
+      : "";
+
+    const body = document.createElement("p");
+    body.className = "comment-body";
+    body.textContent = item.message || "";
+
+    meta.append(author, time);
+    card.append(meta, body);
+    commentList.appendChild(card);
   });
 }
+
+async function loadComments() {
+  if (!commentList) return;
+
+  if (!COMMENTS_ENDPOINT || COMMENTS_ENDPOINT === "URL_ENDPOINT_KAMU") {
+    commentList.innerHTML = "";
+    const info = document.createElement("p");
+    info.className = "comment-empty";
+    info.textContent = "> Isi COMMENTS_ENDPOINT di script.js untuk memuat komentar.";
+    commentList.appendChild(info);
+    return;
+  }
+
+  try {
+    const res = await fetch(COMMENTS_ENDPOINT);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    // Jika endpoint mengembalikan { comments: [...] }, ganti menjadi: data.comments || []
+    renderComments(Array.isArray(data) ? data : []);
+  } catch (err) {
+    commentList.innerHTML = "";
+    const errText = document.createElement("p");
+    errText.className = "comment-empty";
+    errText.textContent = "> Gagal memuat komentar dari server.";
+    commentList.appendChild(errText);
+  }
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const payload = {
+      name: document.getElementById("senderName").value.trim(),
+      email: document.getElementById("senderEmail").value.trim(),
+      message: document.getElementById("senderMessage").value.trim(),
+    };
+
+    if (!COMMENTS_ENDPOINT || COMMENTS_ENDPOINT === "URL_ENDPOINT_KAMU") {
+      formStatus.textContent = "> WARN // COMMENTS_ENDPOINT belum diisi.";
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    formStatus.textContent = "> REC // Mengirim pesan...";
+
+    try {
+      const res = await fetch(COMMENTS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      formStatus.textContent = `> REC // Terima kasih, ${payload.name}. Pesan terkirim.`;
+      contactForm.reset();
+      await loadComments();
+    } catch (err) {
+      formStatus.textContent = "> ERR // Gagal mengirim pesan. Coba lagi.";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
+loadComments();
